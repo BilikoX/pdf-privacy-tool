@@ -1,0 +1,47 @@
+{
+  "name": "pdf-privacy-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "浏览器端离线 PDF 隐私处理工具：清空元数据、栅格化为纯图像 PDF，全程本机运算不上传。",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BilikoX/pdf-privacy-tool.git"
+  },
+  "homepage": "https://bilikox.github.io/pdf-privacy-tool/",
+  "bugs": {
+    "url": "https://github.com/BilikoX/pdf-privacy-tool/issues"
+  },
+  "keywords": [
+    "pdf",
+    "privacy",
+    "metadata",
+    "sanitize",
+    "pdfjs",
+    "offline",
+    "single-file"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/inline-single-file.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

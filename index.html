@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="完全离线的 PDF 隐私处理工具：清空元数据、将页面栅格化为纯图像 PDF，所有运算都在本机浏览器内完成。">
+  <title>PDF 隐私处理 · 单文件离线版</title>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>PDF 隐私处理</h1>
+    <span class="badge">单文件 · 完全离线 · 不上传</span>
+  </header>
+  <p class="sub">拖入 PDF，一键生成清空元数据、去除文字层的干净副本。所有运算都在本机浏览器内完成。</p>
+
+  <div class="card">
+    <h2>处理功能（默认两个功能同时生效）</h2>
+    <div class="features">
+      <label class="feat on" id="feat-meta">
+        <input type="checkbox" id="optMeta" checked>
+        <span><b>1. 清空 PDF 所有元数据</b>
+        <small>清除 /Info、XMP、页面与对象级元数据、结构树，并去除 /ID 文件指纹</small></span>
+      </label>
+      <label class="feat on" id="feat-image">
+        <input type="checkbox" id="optImage" checked>
+        <span><b>2. 作为图像打印重新保存</b>
+        <small>逐页栅格化为位图后重封，无文字层、矢量、链接、注释、表单与书签</small></span>
+      </label>
+    </div>
+    <div class="note" id="comboNote">✓ 两项同时生效：输出为「纯图像 + 零元数据」PDF，连 /Info 和 /ID 都不会写入。</div>
+    <div class="note warn" id="singleNote" style="display:none">当前只启用了「清空元数据」：保留文字与可搜索性；极少数私有元数据键可能随页面资源保留，如需最彻底清理请同时勾选「作为图像打印」。</div>
+    <div class="note warn" id="noneNote" style="display:none">未选择任何处理功能，请至少勾选一项。</div>
+  </div>
+
+  <div class="card">
+    <h2>图像打印参数</h2>
+    <div class="row">
+      <label class="field">清晰度 DPI
+        <select id="dpi"><option value="150">150</option><option value="200" selected>200（默认）</option>
+          <option value="300">300</option><option value="600">600</option></select>
+      </label>
+      <label class="field">图像格式
+        <select id="fmt"><option value="jpeg" selected>JPEG（体积小）</option>
+          <option value="png">PNG（无损，体积大）</option></select>
+      </label>
+      <label class="field" id="qWrap">JPEG 质量
+        <input type="range" id="quality" min="70" max="100" step="5" value="90">
+        <span id="qVal">90</span>
+      </label>
+      <label class="field"><input type="checkbox" id="optExtras" checked> 仅清空元数据时同时移除书签/注释/链接/表单/附件</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>可选：自定义标题与作者（默认留空 = 完全零元数据）</h2>
+    <div class="row">
+      <label class="field">标题 <input class="txt" type="text" id="metaTitle" placeholder="留空则不写入" style="width:300px"></label>
+      <label class="field">作者 <input class="txt" type="text" id="metaAuthor" placeholder="留空则不写入" style="width:240px"></label>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">填写后仅写入你指定的 Title / Author（支持中文），不写入 Producer、创建/修改日期、文件 ID 或 XMP。</div>
+  </div>
+
+  <div class="card">
+    <h2>选择 PDF 文件</h2>
+    <div class="drop" id="drop">
+      <b>点击选择</b> 或将 PDF 拖放到此处（支持多选）
+      <small>建议单次处理总页数不超过 200 页，避免浏览器内存不足</small>
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
+    <ul class="files" id="fileList"></ul>
+    <div class="actions">
+      <button class="primary" id="runBtn" disabled>开始处理</button>
+      <button class="secondary" id="clearBtn">清空列表</button>
+      <span id="engineStatus" style="color:var(--muted);font-size:12px">正在加载内置 PDF 引擎…</span>
+    </div>
+    <div id="log" style="margin-top:12px">引擎就绪后即可处理。</div>
+  </div>
+  <div class="footer">本页面已内置全部 PDF 处理库，断网、双击本地打开均可使用。</div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

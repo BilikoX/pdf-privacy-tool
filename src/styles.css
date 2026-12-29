@@ -1,0 +1,59 @@
+:root {
+  --bg: #f5f7fb; --card: #ffffff; --line: #dfe4ee; --text: #1d2433;
+  --muted: #667085; --accent: #2563eb; --accent-soft: #eaf1ff;
+  --green: #0e9f6e; --green-soft: #e6f7f1; --warn: #b45309; --warn-soft: #fff5e6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 48px; }
+header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+h1 { margin: 0; font-size: 22px; letter-spacing: .2px; }
+.badge { font-size: 12px; padding: 2px 9px; border-radius: 999px;
+  background: var(--green-soft); color: var(--green); font-weight: 600; }
+.sub { color: var(--muted); margin: 0 0 20px; font-size: 13px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.card h2 { margin: 0 0 12px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.feat { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px;
+  border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; transition: .15s; }
+.feat:hover { border-color: #b6c8f5; }
+.feat.on { border-color: var(--accent); background: var(--accent-soft); }
+.feat input { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
+.feat b { display: block; font-size: 14px; }
+.feat small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.note { margin-top: 10px; font-size: 12px; color: var(--accent); background: var(--accent-soft);
+  border-radius: 8px; padding: 8px 12px; }
+.note.warn { color: var(--warn); background: var(--warn-soft); }
+.row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+label.field { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+select, input[type=range] { accent-color: var(--accent); }
+select, .txt { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; background: #fff; color: var(--text); font: inherit; }
+.txt::placeholder { color: #98a2b3; }
+.drop { border: 2px dashed #b9c6df; border-radius: 12px; padding: 26px 16px; text-align: center;
+  background: #fbfcff; cursor: pointer; transition: .15s; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop b { color: var(--accent); }
+.drop small { display: block; color: var(--muted); margin-top: 4px; }
+ul.files { list-style: none; padding: 0; margin: 12px 0 0; }
+ul.files li { display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  border-top: 1px solid var(--line); font-size: 13px; }
+ul.files li:first-child { border-top: 0; }
+.fname { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.size { color: var(--muted); font-size: 12px; }
+.status { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: #f1f3f8; color: var(--muted); }
+.status.done { background: var(--green-soft); color: var(--green); }
+.status.err { background: #feecec; color: #d92d20; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+button { border: 0; border-radius: 8px; padding: 9px 18px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: .15s; }
+button.primary { background: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: #1d4ed8; }
+button.secondary { background: #eef2f9; color: var(--text); }
+button.secondary:hover:not(:disabled) { background: #e2e9f5; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+#log { white-space: pre-wrap; font: 12px/1.7 Consolas, "Courier New", monospace;
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; max-height: 180px; overflow: auto; color: #475467; }
+.footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 18px; }
