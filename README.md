@@ -2,12 +2,13 @@
 
 [![CI](https://github.com/BilikoX/pdf-privacy-tool/actions/workflows/ci.yml/badge.svg)](https://github.com/BilikoX/pdf-privacy-tool/actions/workflows/ci.yml)
 [![Deploy to GitHub Pages](https://github.com/BilikoX/pdf-privacy-tool/actions/workflows/deploy.yml/badge.svg)](https://github.com/BilikoX/pdf-privacy-tool/actions/workflows/deploy.yml)
+[![Release](https://img.shields.io/github/v/release/BilikoX/pdf-privacy-tool)](https://github.com/BilikoX/pdf-privacy-tool/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 > 拖入 PDF，一键生成清空元数据、去除文字层的干净副本。**所有运算都在本机浏览器内完成，文件不上传、不联网。**
 
 - 🌐 在线使用：<https://bilikox.github.io/pdf-privacy-tool/>
-- 📦 离线单文件版：从 [Actions](https://github.com/BilikoX/pdf-privacy-tool/actions/workflows/ci.yml) 的 `pdf-privacy-tool-single-file` 产物或本地 `npm run build` 获取 `dist/index.html`，断网双击即可使用。
+- 📦 离线单文件版：到 [Releases](https://github.com/BilikoX/pdf-privacy-tool/releases/latest) 下载 `pdf-privacy-tool-vX.Y.Z.html`（附 SHA256 校验文件），断网双击即可使用；也可从本地 `npm run build` 生成的 `dist/index.html` 获取。
 
 ## 功能特性
 
@@ -129,6 +130,24 @@ npm test
 1. 打开仓库 **Settings → Pages**；
 2. 将 **Build and deployment → Source** 设为 **GitHub Actions**；
 3. 重新运行（或重新推送触发）`Deploy to GitHub Pages` 工作流，站点即发布在 `https://<用户名>.github.io/pdf-privacy-tool/`。
+
+## 发版
+
+发布流程由 `.github/workflows/release.yml` 自动完成：推送 `v*` 标签后依次执行 Lint → 测试 → 构建，校验标签与 `package.json` 版本一致，然后创建 GitHub Release 并上传两个附件：
+
+- `pdf-privacy-tool-vX.Y.Z.html`：单文件离线版产物；
+- `SHA256SUMS.txt`：上述文件的 SHA-256 校验和。
+
+发布新版本：
+
+```bash
+npm version patch --no-git-tag-version   # 或 minor / major，同步修改 package.json 版本号
+git commit -am "chore: 发布 vX.Y.Z"
+git tag vX.Y.Z
+git push origin main --tags
+```
+
+Release Notes 默认由 GitHub 自动生成；如需手写，在 `.github/release-notes/vX.Y.Z.md` 添加同名文件即可（见 `v1.0.0.md` 示例）。
 
 ## 已知限制
 
